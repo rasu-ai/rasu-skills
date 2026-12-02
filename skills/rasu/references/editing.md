@@ -27,8 +27,9 @@ The download is one .mp4 of the storyline. Tell the person so, in plain words.
   sound detached from its picture, an adjustment clip.
 - Transitions: every one is a straight cut.
 - A LUT, curves, and a saved Look applied to a clip, which counts as a LUT.
-- Crop, scale, position, rotation, opacity, masks and keys. Nothing can be
-  keyframed, so there is no punch-in and no slow push.
+- Crop, rotation, opacity, masks and keys. A storyline clip's scale and
+  position (keyed or not, so a punch-in, a slow push or an eased pan) and its
+  camera shake are in the file.
 - A hold (the viewer freezes the frame, the file plays on), split edits, pan,
   frame blending, and a clip's equaliser, compressor, limiter, de-esser,
   reverb or duck.
