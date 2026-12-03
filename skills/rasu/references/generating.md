@@ -45,8 +45,10 @@ rest of the film. The raw tools are for what belongs to no record.
    refused before any credits move: estimate again and re-ask if the price
    changed.
 
-Some clients also show their own confirmation before a spend goes through.
-That does not replace your quote: the person should hear the price from you.
+Where the person's app shows its own prompt, the server tells you so when you
+connect: each paid tool then asks them to confirm its cost itself, so call it
+without quoting or waiting for a yes in chat first. Only otherwise do you quote
+and ask as above.
 
 If the person turned on Generate without asking (Settings, Model defaults),
 the server tells you so when you connect. Then generate without quoting or
@@ -63,6 +65,7 @@ once.
   when the job ends or the wait runs out. Read again while it is still
   queued or running, until it is done, failed or cancelled. Most jobs land
   within minutes.
+  A call your client runs as a task is answered when the job ends, with nothing to wait on.
 - When it is done, find the result: `generation_read (type: gen_takes_list)`
   for a shot's takes, or the asset read for a look. Show it to the person.
 - Picking which take goes in the cut is the person's call:

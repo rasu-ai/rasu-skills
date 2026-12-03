@@ -33,7 +33,9 @@ goes wrong.
 2. **Read before you write.** Every write takes the record's current `rev`
    from a fresh read. Never guess one, never reuse one from ten minutes ago.
 3. **Never spend credits without a yes** (unless the person turned on
-   Generate without asking; see [generating](references/generating.md)).
+   Generate without asking). Where their app shows its own prompt, the paid
+   tool asks them itself; otherwise quote the cost and wait for their yes. See
+   [generating](references/generating.md).
 4. **A refusal is an answer, not noise.** It says why. Fix that cause, then
    try once more. Never loop the same call.
 5. **Never decide the story for them.** Story form, tone, who a character is:
@@ -147,7 +149,8 @@ Generation spends the team's credits. Before any call to `generate` or
 2. Tell the person the cost and what they will get, in one sentence, and wait
    for a yes.
 3. Generate with the estimate's `compileReceipt`, unchanged.
-4. Wait for the job and show the result.
+4. Wait for the job and show the result. A call your client runs as a task is
+   answered when the job ends, with nothing to wait on.
 
 The full flow, including a blocked estimate, polling and takes, is in
 [generating](references/generating.md).

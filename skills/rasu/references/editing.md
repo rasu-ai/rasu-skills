@@ -177,7 +177,8 @@ capitals are the only emphasis), motion, and a second language.
 `cut_finish (type: cut_download)` is free and changes nothing;
 `cut_finish (type: film_download)` is the same for a whole film, every
 sequence with a clip on its storyline in story order. Read its job
-with `generation_read (type: gen_job_get)` and `waitMs` until it is done. The
+with `generation_read (type: gen_job_get)` and `waitMs` until it is done.
+A call your client runs as a task is answered when the job ends, with nothing to wait on. The
 finished job lists what the file left out as warnings: relay every one. Look
 at the file with `asset_read (type: media_look)`, hand it over with
 `asset_read (type: media_download)`, and ask the person to watch it with the
