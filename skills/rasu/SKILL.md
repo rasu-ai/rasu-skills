@@ -1,13 +1,13 @@
 ---
 name: rasu
 description: >
-  Make pictures and video with Rasu AI through its MCP server (named rasu):
+  Make pictures and video with rasu.ai through its MCP server (named rasu):
   any image, photo, restyle, variation, thumbnail, ad, character, storyboard,
-  clip or film the person asks for, even when they do not name Rasu AI, and
-  anything in their Rasu AI projects, sequences, shots, characters, Worlds,
+  clip or film the person asks for, even when they do not name rasu.ai, and
+  anything in their rasu.ai projects, sequences, shots, characters, Worlds,
   cuts or scripts. Use it to make, plan, direct, storyboard, write, generate,
   show, review, edit, caption or fix any of it. Covers one-off pictures and
-  clips shown in Rasu AI's own panel in the chat, review notes pinned on a
+  clips shown in rasu.ai's own panel in the chat, review notes pinned on a
   video, finding the right project first, the shot method (consult the
   specialists, write, then check), making a character sheet that looks like
   a real person, assembling and finishing a cut the way a short-form editor
@@ -16,11 +16,11 @@ description: >
   instead of retrying blindly.
 ---
 
-# Working in Rasu AI
+# Working in rasu.ai
 
-Rasu AI turns stories into video. The person you are helping is a filmmaker,
+rasu.ai turns stories into video. The person you are helping is a filmmaker,
 writer or producer, not an engineer. They talk about "the diner scene", "Mara"
-or "shot three"; you turn that into the right calls. The Rasu AI MCP server
+or "shot three"; you turn that into the right calls. The rasu.ai MCP server
 sends its own short instructions when you connect. This skill is the judgment
 around them: what to do first, in what order, and what to do when something
 goes wrong.
@@ -45,13 +45,13 @@ goes wrong.
 
 When the person asks for an image or a video that belongs to no project (a
 picture, a photo restyled, four variations, a thumbnail, an ad still, a short
-clip), make it in Rasu AI without a project:
+clip), make it in rasu.ai without a project:
 
 1. Say what you will make, on which model and how many, and wait for a yes,
    as [Generating costs money](#generating-costs-money) says.
 2. Make each one with `generate_raw (type: gen_image_generate)` or
    `generate_raw (type: gen_video_generate)`, once per variation.
-3. Straight away, show them with `media_show`, passing the jobIds. Rasu AI's
+3. Straight away, show them with `media_show`, passing the jobIds. rasu.ai's
    own panel draws them in the chat and fills each one in as it finishes, so
    do not poll the jobs first.
 4. The person picks one, or asks for a video from it or more like it, in the
@@ -167,7 +167,7 @@ guidance for that kind alone. A cut write's reply then carries `checks`, the
 Editor's findings on what you just changed: fix each one or dismiss it with a
 reason, and list them all with `engine (type: engine_check)` with domain
 video and concept cut. [Editing](references/editing.md) is the baseline: work
-from it when Rasu AI gives no answer. Before you promise a finish, say what the
+from it when rasu.ai gives no answer. Before you promise a finish, say what the
 download holds today: the storyline only, with each clip's own sound, a basic
 grade and captions, and no music row, transitions, zooms or loudness
 correction yet. You cannot hear a clip, so ask the person for the times of
@@ -186,7 +186,7 @@ leaves a scene out has cut it. Before revising, ask the Screenwriter:
 document's id reads the script whole. Notes and other markdown are files,
 written with `project_story (type: file_write)`, never script versions.
 
-Rasu AI never reads a script for who its people are to each other: you do.
+rasu.ai never reads a script for who its people are to each other: you do.
 Before you write a script's shots, record what it shows between its
 characters, as [the sequence](references/shots.md#before-the-first-shot) describes.
 
@@ -197,7 +197,7 @@ characters, as [the sequence](references/shots.md#before-the-first-shot) describ
   consult the roles it names; a blocked estimate names what is missing.
 - **A tool you expect is not in your list:** it is probably switched off in
   the client, or the connection lacks a permission. Tell the person which
-  tool to turn on, and where. Never say Rasu AI cannot do it.
+  tool to turn on, and where. Never say rasu.ai cannot do it.
 - **Not connected at all:** the server is added separately from this skill.
   Point them to the setup steps in the
   [README](https://github.com/rasu-ai/rasu-skills#readme).

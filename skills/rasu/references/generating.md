@@ -17,11 +17,11 @@ your job is to make the decision easy and never make it for them.
   that: approve one with `shot_manage (type: seq_shot_still_approve)`, or take
   the approval off with `shot_manage (type: seq_shot_still_clear)`, only when
   they ask.
-- A picture or clip with no Rasu AI record behind it (a one-off image, a
+- A picture or clip with no rasu.ai record behind it (a one-off image, a
   photo restyled, variations, a reference picture):
   `generate_raw (type: gen_image_generate)` or
   `generate_raw (type: gen_video_generate)`, then
-  `media_show` with the jobIds to show them in Rasu AI's panel.
+  `media_show` with the jobIds to show them in rasu.ai's panel.
 
 Inside a project, prefer the record-backed tools. They compile the prompt from
 everything the project already knows, so the result stays consistent with the
@@ -142,7 +142,7 @@ face you can judge, any 3. For each such character:
   item's verdict on its own line, apart from the face.
 
 If you cannot inspect the output and its frames, report the kit review as
-unperformed. Rasu AI scores no face and checks no item on its server: these
+unperformed. rasu.ai scores no face and checks no item on its server: these
 verdicts are yours, never a mark the Studio shows. A miss is a warning to the
 person; the take can still be kept, approved and cut, and credits settle as
 usual.

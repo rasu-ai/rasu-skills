@@ -1,6 +1,6 @@
 # Recovery: refusals, conflicts and missing tools
 
-Rasu AI refuses a call rather than doing something half right, and every
+rasu.ai refuses a call rather than doing something half right, and every
 refusal says why. Read the reason, fix that cause, and try once more. If the
 same call is refused again for the same reason, stop and tell the person in
 plain words what is in the way.
@@ -22,11 +22,11 @@ the write already went through. Answer them as the shot method says.
 
 ## A tool is missing from your list
 
-Rasu AI's tools can be switched off one by one in some clients, and a
+rasu.ai's tools can be switched off one by one in some clients, and a
 connection only gets the tools its permissions allow. A missing tool looks,
-from your side, exactly like a feature Rasu AI does not have. So:
+from your side, exactly like a feature rasu.ai does not have. So:
 
-- Never tell the person Rasu AI cannot do something just because the tool
+- Never tell the person rasu.ai cannot do something just because the tool
   is not in your list.
 - Tell them which tool to turn on (by its name, such as `generate` or
   `seq_shot_update`) and that it is in their client's connector or MCP
@@ -37,7 +37,7 @@ from your side, exactly like a feature Rasu AI does not have. So:
 
 ## Not connected, or signed out
 
-This skill does not connect Rasu AI by itself. If no Rasu AI tools exist
+This skill does not connect rasu.ai by itself. If no rasu.ai tools exist
 at all, the server has not been added. The person adds it as a remote MCP
 server named rasu at `https://api.rasu.ai/mcp`, then approves the
 sign-in in the browser window that opens. If calls fail with an

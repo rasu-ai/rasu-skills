@@ -1,6 +1,6 @@
 # The shot method, in detail
 
-Rasu AI has specialists (the director, cinematographer, script supervisor,
+rasu.ai has specialists (the director, cinematographer, script supervisor,
 casting and others) that know the project, its World and the craft standards
 for each part of a shot. You consult them before you write, the server records
 that you did, and after the write they check the result. A shot written
@@ -94,14 +94,14 @@ what makes shots cut together.
   holds as an opening note (`at: "opening"`), or it is not in the prompt.
 - **Sizes are heights, never size words.** Video models draw "a head
   taller", "towers over" or "the biggest" literally and make the person a
-  giant. With two or more people in a shot, Rasu AI prints each one's
+  giant. With two or more people in a shot, rasu.ai prints each one's
   height from their build row; write a comparison only as a visible cue
   the heights agree with ("his eyes are level with the top of her head"),
   and fix any size or height line the shot's checks raise.
 - **Light a sequence once**, on the sequence. A shot writes its own lighting
   only where it differs.
 - **Before generating**, `preview (type: seq_shot_compile)` shows the prompt
-  Rasu AI will send and whether anything blocks it. Show the person the
+  rasu.ai will send and whether anything blocks it. Show the person the
   plan in plain words if they want to review it before spending.
 
 ## Working on many shots

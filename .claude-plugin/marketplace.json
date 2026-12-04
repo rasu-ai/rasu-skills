@@ -1,14 +1,14 @@
 {
   "name": "rasu-ai",
-  "description": "The Rasu AI skill: how an agent directs shots, writes screenplays and generates video through the Rasu AI MCP server.",
+  "description": "The rasu.ai skill: how an agent directs shots, writes screenplays and generates video through the rasu.ai MCP server.",
   "owner": {
-    "name": "Rasu AI",
+    "name": "rasu.ai",
     "url": "https://rasu.ai"
   },
   "plugins": [
     {
       "name": "rasu",
-      "description": "Make pictures and video with Rasu AI: any image or clip shown in Rasu AI's own panel, review notes on a video, and films directed shot by shot. Quotes credits before generating and recovers from refusals.",
+      "description": "Make pictures and video with rasu.ai: any image or clip shown in rasu.ai's own panel, review notes on a video, and films directed shot by shot. Quotes credits before generating and recovers from refusals.",
       "source": "./"
     }
   ]

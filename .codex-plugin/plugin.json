@@ -1,9 +1,9 @@
 {
   "name": "rasu",
   "version": "1.1.0",
-  "description": "Make pictures and video with Rasu AI: one-off images and clips shown in Rasu AI's own panel, review notes pinned on a video, and films directed shot by shot with consistent characters.",
+  "description": "Make pictures and video with rasu.ai: one-off images and clips shown in rasu.ai's own panel, review notes pinned on a video, and films directed shot by shot with consistent characters.",
   "author": {
-    "name": "Rasu AI",
+    "name": "rasu.ai",
     "url": "https://rasu.ai"
   },
   "homepage": "https://rasu.ai",
@@ -11,10 +11,10 @@
   "license": "MIT",
   "skills": "./skills",
   "interface": {
-    "displayName": "Rasu AI",
+    "displayName": "rasu.ai",
     "shortDescription": "Pictures, video and whole films",
-    "longDescription": "Make any picture or clip, restyle a photo, try four variations, or direct a whole film with the same characters from shot to shot. Results open in Rasu AI's own panel in the chat, where you pick a take or pin review notes on a video.",
-    "developerName": "Rasu AI",
+    "longDescription": "Make any picture or clip, restyle a photo, try four variations, or direct a whole film with the same characters from shot to shot. Results open in rasu.ai's own panel in the chat, where you pick a take or pin review notes on a video.",
+    "developerName": "rasu.ai",
     "category": "Creativity",
     "capabilities": [],
     "defaultPrompt": [

@@ -1,8 +1,8 @@
 {
   "name": "rasu",
-  "description": "Make pictures and video with Rasu AI: any image or clip shown in Rasu AI's own panel, review notes on a video, and films directed shot by shot. Quotes credits before generating and recovers from refusals.",
+  "description": "Make pictures and video with rasu.ai: any image or clip shown in rasu.ai's own panel, review notes on a video, and films directed shot by shot. Quotes credits before generating and recovers from refusals.",
   "author": {
-    "name": "Rasu AI",
+    "name": "rasu.ai",
     "url": "https://rasu.ai"
   },
   "homepage": "https://rasu.ai",

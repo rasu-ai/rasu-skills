@@ -10,7 +10,7 @@ generations on real people's photos. Follow it in order.
 
 Whichever way the sheet is asked for, the output is the same: a master portrait
 on the Character's kit, then the sheet on GPT Image 2.5 Sunburst at 2K, with a
-front full-body picture drawn and quoted beside it. Rasu AI holds most of that
+front full-body picture drawn and quoted beside it. rasu.ai holds most of that
 for you. A Character's look that lists the person's photos, or whose Character
 has a kit, runs on Sunburst at 2K when you name no model and no resolution, and
 its estimate warns when the kit has no master portrait. The master portrait is
@@ -142,10 +142,10 @@ with real people:
 | GPT Image 2 | The main source of grain and over-sharpening, different every run; worst at 4K |
 | Nano Banana Pro or 2 | Drifted toward a generic "AI version" of the person and added texture |
 
-Rasu AI sends the kit's master portrait first, then the photos the look lists,
+rasu.ai sends the kit's master portrait first, then the photos the look lists,
 then the kit's items. List one neutral real photo and the full-body photo, and
 each item picture as prop. Never the earlier sheet, and never the smiling photo
-once a neutral one exists. Rasu AI never sends an
+once a neutral one exists. rasu.ai never sends an
 earlier sheet on a look that lists the person's photos (step 8).
 
 If you write or override a sheet prompt yourself, three lines carry the result:
@@ -266,9 +266,9 @@ from its references.
    portrait, their photos and the item pictures. **Never send the earlier
    sheet, and never portraits cropped out of it.** An earlier sheet copies its
    own drift into the new one (the old proportions, a stale item, brows on the
-   eyes), and a crop uploaded from it looks to Rasu AI like a photo of the
+   eyes), and a crop uploaded from it looks to rasu.ai like a photo of the
    person. If the face drifts, fix the master portrait (step 3), not the
-   sheet. Rasu AI holds this for you: a look that lists the person's photos
+   sheet. rasu.ai holds this for you: a look that lists the person's photos
    never sends an earlier sheet of the same Character, as its anchor or as a
    reference, and shows each such picture on the rail as never sent.
 4. Check the new sheet as in step 6, likeness first.

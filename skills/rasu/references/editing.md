@@ -1,7 +1,7 @@
 # Editing: assembling and finishing a cut
 
 This is how an experienced short-form editor builds and finishes a sequence's
-cut, held to what Rasu AI can do today. The numbers are where to start; the
+cut, held to what rasu.ai can do today. The numbers are where to start; the
 person's eye and ear overrule them.
 
 ## 1. Say what the download holds before you promise a finish
@@ -35,7 +35,7 @@ The download is one .mp4 of the storyline. Tell the person so, in plain words.
   reverb or duck.
 - Loudness: the cut stores a target and a peak ceiling; nothing applies either.
 
-**What you cannot perceive.** Rasu AI has no transcript, no silence or beat
+**What you cannot perceive.** rasu.ai has no transcript, no silence or beat
 detection and no loudness reading. `asset_read (type: media_look)` shows a clip
 as six frames marked with their times, and nothing of its sound. So you cannot
 hear. Where a word starts, which take is cleanest, where the beat falls: ask
@@ -59,7 +59,7 @@ Which of these is it? When it is unclear, ask; never pick.
 Then say what that kind needs that the file cannot hold: pictures over a
 speaker's voice need a second picture row or a split edit, and a montage needs
 its music row. Cut to the times the person gives you; the missing layer is
-added outside Rasu AI for now.
+added outside rasu.ai for now.
 
 ## 3. Build it in this order
 
@@ -127,7 +127,7 @@ You need each word's times from the person (section 1). With them:
   `cut_finish (type: cut_caption_track_update)`. Never override the typeface on
   a single caption.
 - **Everything inside the safe area.** Leave the style's `title.safe` on title
-  safe, 10 percent of the frame, its default. Rasu AI wraps a caption at its
+  safe, 10 percent of the frame, its default. rasu.ai wraps a caption at its
   spaces between those margins; keep it to two rows of about 40 characters.
 - The studio advises against a caption under a second or over 20 characters a
   second. Phrase captions often trip the first; nothing is refused.
@@ -146,7 +146,7 @@ capitals are the only emphasis), motion, and a second language.
   and mute with `cut_manage (type: cut_update)`. Say nobody has heard them.
 - **You cannot** measure LU, LUFS or true peak, normalise the file, duck music
   under speech or put a music row in the file. Tell the person all three
-  targets have to be measured and met outside Rasu AI for now.
+  targets have to be measured and met outside rasu.ai for now.
 
 ## 10. Colour
 
