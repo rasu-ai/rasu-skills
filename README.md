@@ -70,7 +70,7 @@ In Claude Code, you can explicitly invoke the plugin skill with `/rasu:rasu`.
 
 | Skill | Purpose |
 |---|---|
-| [rasu](skills/rasu/SKILL.md) | Make any picture or clip and show it in rasu.ai's panel, review a video with notes pinned on the frame, find the right project, direct shots with rasu.ai's shot method, keep a project's script, quote credits before generating, and recover from refusals |
+| [rasu](skills/rasu/SKILL.md) | Make any picture or clip and show it in rasu.ai's panel, review a video with notes pinned on the frame, find the right project, direct shots with rasu.ai's shot method, keep a project's script, get a yes before spending credits (the app's own prompt asks where it shows one, [Generating costs money](skills/rasu/SKILL.md#generating-costs-money)), and recover from refusals |
 
 ## Source
 

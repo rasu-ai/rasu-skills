@@ -22,12 +22,14 @@ your job is to make the decision easy and never make it for them.
   `generate_raw (type: gen_image_generate)` or
   `generate_raw (type: gen_video_generate)`, then
   `media_show` with the jobIds to show them in rasu.ai's panel.
+  A generate your client runs as a task is shown once the task completes,
+  with the jobIds or mediaIds its result names.
 
 Inside a project, prefer the record-backed tools. They compile the prompt from
 everything the project already knows, so the result stays consistent with the
 rest of the film. The raw tools are for what belongs to no record.
 
-## Quote, ask, generate
+## Estimate, get a yes, generate
 
 1. **Estimate.** `preview (type: seq_shot_estimate)` for a shot,
    `preview (type: asset_variant_estimate)` for an asset look,
@@ -36,27 +38,19 @@ rest of the film. The raw tools are for what belongs to no record.
 2. **Read `blocked` first.** If it is true, nothing would generate: `missing`
    lists each thing the shot still lacks and `refusal` says why when it is
    the model, the resolution or the shot's length. Fix those (or tell the
-   person what is needed) before quoting a price. A blocked estimate costs 0.
-3. **Ask in one sentence.** "Shot 4 as an 8-second video on Seedance 2.0 Fast
-   will cost 120 credits, leaving 880. Go ahead?" Name the model when the
-   person might care. Wait for a clear yes.
+   person what is needed) before going on. A blocked estimate costs 0.
+3. **Get a yes**, as [Generating costs money](../SKILL.md#generating-costs-money)
+   says: where the person's app shows its own prompt, or they turned on
+   Generate without asking, nothing is asked in chat. Otherwise ask in one
+   sentence: "Shot 4 as an 8-second video on Seedance 2.0 Fast will cost 120
+   credits, leaving 880. Go ahead?" Name the model when the person might care.
+   Wait for a clear yes. For several shots at once, quote the total and list
+   what each costs, then ask once.
 4. **Generate with the receipt.** Pass the estimate's `compileReceipt`
    unchanged. If anything about the shot changed since the quote, the call is
-   refused before any credits move: estimate again and re-ask if the price
-   changed.
-
-Where the person's app shows its own prompt, the server tells you so when you
-connect: each paid tool then asks them to confirm its cost itself, so call it
-without quoting or waiting for a yes in chat first. Only otherwise do you quote
-and ask as above.
-
-If the person turned on Generate without asking (Settings, Model defaults),
-the server tells you so when you connect. Then generate without quoting or
-waiting, and do not mention cost unless they ask. Never tell anyone to turn
-that setting on to save time; it is their choice.
-
-For several shots at once, quote the total and list what each costs, then ask
-once.
+   refused before any credits move: estimate again and, if the price changed,
+   get a yes again as
+   [Generating costs money](../SKILL.md#generating-costs-money) says.
 
 ## After you press generate
 
@@ -75,7 +69,9 @@ once.
   A second submit for a shot already in flight returns the same job without a
   second charge, but a different request does charge again.
 - A failed job refunds its credits. Retrying it with
-  `generate (type: gen_job_retry)` pays again, so ask before retrying.
+  `generate (type: gen_job_retry)` pays again, so ask before retrying, as
+  [Generating costs money](../SKILL.md#generating-costs-money) says: where
+  the person's app shows its own prompt, the retry asks them itself.
 - `engine (type: engine_verify)` asks the specialists to verify a finished
   take against its shot. Use it before calling a take good.
 
@@ -99,7 +95,9 @@ and `generate (type: face_change_start)` before sending; keep its retry key for
 replay. Read progress with `generation_read (type: face_change_get)` and cancel
 with `generation_manage (type: face_change_cancel)`. Show the
 selected sheet, preparatory still, dependent video, actual reference roles,
-settings and both prices, then ask for consent. Never send the old clip as the
+settings and both prices, then ask for consent to the cost as
+[Generating costs money](../SKILL.md#generating-costs-money) says: where the
+person's app shows its own prompt, the paid call asks them itself. Never send the old clip as the
 final video's picture or edit input. For a shot, request a fresh blocking-still
 candidate even when an older still exists, and wait for the person's approval;
 never approve it yourself. Quote again when the approved plan moves; accept a current moved-stage quote with

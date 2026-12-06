@@ -11,9 +11,10 @@ description: >
   video, finding the right project first, the shot method (consult the
   specialists, write, then check), making a character sheet that looks like
   a real person, assembling and finishing a cut the way a short-form editor
-  would, keeping a project's script, quoting credits and waiting for a yes
-  before any generation, and recovering from refusals and missing tools
-  instead of retrying blindly.
+  would, keeping a project's script, getting a yes before spending credits
+  (from the app's own prompt where it shows one, else by quoting them in
+  chat), and recovering from refusals and missing tools instead of retrying
+  blindly.
 ---
 
 # Working in rasu.ai
@@ -35,7 +36,7 @@ goes wrong.
 3. **Never spend credits without a yes** (unless the person turned on
    Generate without asking). Where their app shows its own prompt, the paid
    tool asks them itself; otherwise quote the cost and wait for their yes. See
-   [generating](references/generating.md).
+   [Generating costs money](#generating-costs-money).
 4. **A refusal is an answer, not noise.** It says why. Fix that cause, then
    try once more. Never loop the same call.
 5. **Never decide the story for them.** Story form, tone, who a character is:
@@ -47,16 +48,20 @@ When the person asks for an image or a video that belongs to no project (a
 picture, a photo restyled, four variations, a thumbnail, an ad still, a short
 clip), make it in rasu.ai without a project:
 
-1. Say what you will make, on which model and how many, and wait for a yes,
-   as [Generating costs money](#generating-costs-money) says.
+1. Say what you will make, on which model and how many, and get their yes as
+   [Generating costs money](#generating-costs-money) says: where their app
+   shows its own prompt, the paid tool asks them itself.
 2. Make each one with `generate_raw (type: gen_image_generate)` or
    `generate_raw (type: gen_video_generate)`, once per variation.
 3. Straight away, show them with `media_show`, passing the jobIds. rasu.ai's
    own panel draws them in the chat and fills each one in as it finishes, so
    do not poll the jobs first.
+   A generate your client runs as a task is shown once the task completes,
+   with the jobIds or mediaIds its result names.
 4. The person picks one, or asks for a video from it or more like it, in the
    panel. That arrives as their own message naming the file's mediaId: act on
-   it like any other request, quoting again before you spend.
+   it like any other request, getting a yes again before you spend, as
+   [Generating costs money](#generating-costs-money) says.
 5. Where no panel appears (a terminal agent), look at each with
    `asset_read (type: media_look)` and give the person links from
    `asset_read (type: media_download)`.
@@ -142,12 +147,24 @@ before the first sheet in a session.
 Generation spends the team's credits. Before any call to `generate` or
 `generate_raw`:
 
-1. Quote it. For a shot, `preview (type: seq_shot_estimate)`; for an asset
+1. Estimate it. For a shot, `preview (type: seq_shot_estimate)`; for an asset
    look, `preview (type: asset_variant_estimate)`; for a storyboard sheet,
    `preview (type: storyboard_estimate)`; for a shot's blocking still,
-   `preview (type: seq_shot_still_estimate)`.
-2. Tell the person the cost and what they will get, in one sentence, and wait
-   for a yes.
+   `preview (type: seq_shot_still_estimate)`. Estimate whichever way the yes
+   comes: the estimate gives the receipt, says whether anything would
+   generate at all, and warns of what is missing.
+2. Get the person's yes. The server tells you when you connect which of these
+   holds, and this is the one place the skill says what each one means:
+   - **Their app shows its own prompt.** Each paid tool asks them to confirm
+     its cost itself, so call it without quoting the cost or waiting for a
+     yes in chat first.
+   - **They turned on Generate without asking** (Settings, Model defaults).
+     Generate without quoting or waiting, and do not mention cost unless they
+     ask. Never tell anyone to turn that setting on to save time; it is their
+     choice.
+   - **Otherwise,** tell the person the cost and what they will get, in one
+     sentence, and wait for a yes. For several at once, quote the total and
+     list what each costs, then ask once.
 3. Generate with the estimate's `compileReceipt`, unchanged.
 4. Wait for the job and show the result. A call your client runs as a task is
    answered when the job ends, with nothing to wait on.

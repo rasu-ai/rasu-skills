@@ -69,7 +69,7 @@ What goes in decides likeness more than any prompt.
   `asset_look (type: asset_variant_update)` (`inputs` and `roles`: identity for
   the person's photos, wardrobe for an outfit photo, prop for an item picture).
   The master portrait is not listed here: it goes on the kit (step 3), and
-  every look then sends it first. Then quote the look: its estimate says
+  every look then sends it first. Then estimate the look: its estimate says
   "N of 10 reference slots used" and names each picture. 0 means nothing will
   be sent, whatever the look's words say. Never use
   `asset_sheet (type: asset_reference_version_append)` for a photo: it makes
@@ -127,11 +127,12 @@ a look picture, or one drawn from it, as a kit portrait.
 ## 4. The sheet
 
 Generate the Character's look with `generate (type: asset_variant_generate)`,
-quoting it first with `preview (type: asset_variant_estimate)`. Name no model
-and no resolution: a real person's sheet runs on GPT Image 2.5 Sunburst at 2K,
-and its front full-body picture is drawn and quoted with it. It costs more than
-the house default, so say so when you quote it; name GPT Image 2.5 Flare only
-when the person asks for a cheaper trial look. If the estimate warns that there
+estimating it first with `preview (type: asset_variant_estimate)` and getting
+a yes as [Generating costs money](../SKILL.md#generating-costs-money) says.
+Name no model and no resolution: a real person's sheet runs on GPT Image 2.5
+Sunburst at 2K, and its front full-body picture is drawn and quoted with it.
+It costs more than the house default, so say so when you quote it; name GPT
+Image 2.5 Flare only when the person asks for a cheaper trial look. If the estimate warns that there
 is no master portrait, go back to step 3 before spending. What each model did
 with real people:
 
@@ -258,7 +259,7 @@ from its references.
    `asset_write (type: asset_update)`: height, weight and build in the Build row, clothes in the
    base wardrobe row. Say where a garment lands on the body, not only "longer
    legs": "the hem of his blazer lands at mid-thigh".
-2. Quote and generate a new picture of the look from its references, as in step 4,
+2. Estimate and generate a new picture of the look from its references, as in step 4,
    with `preview (type: asset_variant_estimate)` and
    `generate (type: asset_variant_generate)`. The earlier picture stays as the
    previous version.
