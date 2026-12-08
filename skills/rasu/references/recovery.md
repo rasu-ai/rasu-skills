@@ -41,8 +41,13 @@ This skill does not connect rasu.ai by itself. If no rasu.ai tools exist
 at all, the server has not been added. The person adds it as a remote MCP
 server named rasu at `https://api.rasu.ai/mcp`, then approves the
 sign-in in the browser window that opens. If calls fail with an
-authorization error, ask them to sign in again the same way. Never ask for a
-password, API key or token in the chat.
+authorization error, ask them to sign in again the same way. If there is no
+browser where you run, start no sign-in and tell them this instead: "On a
+server with no browser, connect with an API key instead. Verify your email
+in a browser first, then make the key in Settings under Developer, API keys,
+and add it as the card showing it says. A key reaches one team, so if you
+are in several teams, make one key and one server entry for each." Never ask
+for a password, API key or token in the chat.
 
 ## When you are unsure
 

@@ -25,7 +25,7 @@ codex mcp login rasu
 
 The sign-in command waits until you approve in the browser, so leave it running.
 
-In any other agent, add a remote MCP server named `rasu` with the URL `https://api.rasu.ai/mcp` (Streamable HTTP). No API key is needed: the first time your agent calls rasu.ai, approve the sign-in in the browser window that opens.
+In any other agent, add a remote MCP server named `rasu` with the URL `https://api.rasu.ai/mcp` (Streamable HTTP). No API key is needed: the first time your agent calls rasu.ai, approve the sign-in in the browser window that opens. On a server with no browser, connect with an API key instead. Verify your email in a browser first, then make the key in Settings under Developer, API keys, and add it as the card showing it says. A key reaches one team, so if you are in several teams, make one key and one server entry for each.
 
 ### Claude Code plugin
 
