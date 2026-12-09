@@ -52,7 +52,10 @@ clip), make it in rasu.ai without a project:
    [Generating costs money](#generating-costs-money) says: where their app
    shows its own prompt, the paid tool asks them itself.
 2. Make each one with `generate_raw (type: gen_image_generate)` or
-   `generate_raw (type: gen_video_generate)`, once per variation.
+   `generate_raw (type: gen_video_generate)`, once per variation. A
+   voice-over, a spoken scene or a sound made to a clip is
+   `generate_raw (type: gen_audio_generate)`;
+   [generating](references/generating.md#a-sound) says how to write one.
 3. Straight away, show them with `media_show`, passing the jobIds. rasu.ai's
    own panel draws them in the chat and fills each one in as it finishes, so
    do not poll the jobs first.
@@ -174,22 +177,33 @@ The full flow, including a blocked estimate, polling and takes, is in
 
 ## Editing a cut
 
-When the person wants a cut assembled, tightened, captioned, graded or
-downloaded, name the kind of edit first, and ask when it is unclear. Then
-consult the Editor before you edit: `engine (type: engine_consult)` with
-domain video, concept cut, the sequence's id and that kind as the focus
-(`talking-head`, `story-promo`, `speaker-recap`, `montage-recap`,
-`beat-montage`, `talk-clips` or `captions-only`). It answers with the current
-guidance for that kind alone. A cut write's reply then carries `checks`, the
-Editor's findings on what you just changed: fix each one or dismiss it with a
-reason, and list them all with `engine (type: engine_check)` with domain
-video and concept cut. [Editing](references/editing.md) is the baseline: work
-from it when rasu.ai gives no answer. Before you promise a finish, say what the
-download holds today: the storyline only, with each clip's own sound, a basic
-grade and captions, and no music row, transitions, zooms or loudness
-correction yet. You cannot hear a clip, so ask the person for the times of
-words and beats, and to confirm anything that depends on sound. Read it before
-the first cut in a session.
+When the person wants a video assembled, tightened, captioned, graded or
+delivered, name the kind of edit first, and ask when it is unclear. Then
+consult the Editor (REI, Rasu Editing Intelligence) before you edit:
+`engine (type: engine_consult)` with domain video, concept cut and that kind
+as the focus: one of the kinds in [Editing](references/editing.md), such as
+`talking-head`, `booth-recap`, `talk-clips` or `beat-montage`. Add the
+sequence's id when the edit is a cut on rasu.ai. It answers with the current
+guidance for that kind alone. Before a pass over the edit, consult the pass
+the same way: `colour-pass`, `sound-pass`, `titles-pass`, `motion-pass`,
+`generated-shots`, `generated-cut`, `generated-voices`, `export-check` or
+`working-method`.
+
+Say where the edit is being made. **In the cut on rasu.ai:** a cut write's
+reply carries `checks`, the Editor's findings on what you just changed: fix
+each one or dismiss it with a reason, and list them all with
+`engine (type: engine_check)` with domain video and concept cut. Before you
+promise a finish, say what the download holds today: the storyline only, with
+each clip's own sound, a basic grade, captions and a clip's scale, position
+and shake, and no music row, transitions or loudness correction yet. You
+cannot hear a clip there, so ask the person for the times of words and beats,
+and to confirm anything that depends on sound. **On the person's own computer,
+with your own tools:** the footage stays on their drive, every standard
+applies, and you measure what rasu.ai cannot (speech, waveform, beats,
+loudness). A standard that ends "Own tools only." is for this case.
+
+[Editing](references/editing.md) is the baseline: work from it when rasu.ai
+gives no answer. Read it before the first cut in a session.
 
 ## Scripts
 

@@ -25,6 +25,19 @@ your job is to make the decision easy and never make it for them.
   A generate your client runs as a task is shown once the task completes,
   with the jobIds or mediaIds its result names.
 
+- A character's voice sample, one line said in its voice from its likeness
+  notes: `generate (type: asset_voice_generate)`. It lands in the media
+  library and on the character as a voice sample. See
+  [A character's voice](#a-characters-voice).
+- The sound for one of a shot's finished video takes, its quoted lines
+  spoken by who says them over the shot's sound effects:
+  `generate (type: seq_shot_sound_generate)`. It lands as a new take of the
+  shot. See [A take's sound](#a-takes-sound).
+- A sound with no rasu.ai record behind it (a voice-over, a line of
+  dialogue, a spoken scene with sound effects and music under it):
+  `generate_raw (type: gen_audio_generate)`, then `media_show` with the
+  jobId, where it plays in the panel. See [A sound](#a-sound).
+
 Inside a project, prefer the record-backed tools. They compile the prompt from
 everything the project already knows, so the result stays consistent with the
 rest of the film. The raw tools are for what belongs to no record.
@@ -34,7 +47,9 @@ rest of the film. The raw tools are for what belongs to no record.
 1. **Estimate.** `preview (type: seq_shot_estimate)` for a shot,
    `preview (type: asset_variant_estimate)` for an asset look,
    `preview (type: storyboard_estimate)` for a storyboard sheet,
-   `preview (type: seq_shot_still_estimate)` for a blocking still.
+   `preview (type: seq_shot_still_estimate)` for a blocking still,
+   `preview (type: asset_voice_estimate)` for a character's voice sample,
+   `preview (type: seq_shot_sound_estimate)` for a take's sound.
 2. **Read `blocked` first.** If it is true, nothing would generate: `missing`
    lists each thing the shot still lacks and `refusal` says why when it is
    the model, the resolution or the shot's length. Fix those (or tell the
@@ -144,3 +159,79 @@ unperformed. rasu.ai scores no face and checks no item on its server: these
 verdicts are yours, never a mark the Studio shows. A miss is a warning to the
 person; the take can still be kept, approved and cut, and credits settle as
 usual.
+
+## A sound
+
+`generate_raw (type: gen_audio_generate)` makes an mp3 from your words. It is
+priced on how long those words take to say (a video's length when it is made
+to one), up to 6 minutes; get a yes for it
+as [Generating costs money](../SKILL.md#generating-costs-money) says.
+
+- **Put every spoken line in quotation marks, word for word.** The model speaks
+  exactly what is quoted, and a prompt with no line to speak is refused:
+  music on its own is not made.
+- **Times set the timing.** A timeline such as
+  `00:00-00:12 [Music] soft piano, low under the voice` and
+  `00:02-00:06 Narrator (calm, slow): "The tide comes in at dawn."` places
+  each line, sound effect and cue: start each timeline line with its span,
+  and the last end time is the shortest the sound can run. A time inside a
+  quoted line or a sentence ("meet me at 10:30") is only words.
+- **Describe each voice**: perceived age, voice gender, register, texture,
+  emotion and pace. Keep music quiet under speech and name three to five
+  sound effects a scene, never vague words like "pleasant".
+- **To speak in a real voice**, send up to 6 stored sounds as `inputs` (wav or
+  mp3, 2 to 30 seconds each, 3 minutes at most together), uploaded with
+  `media_upload_link` or already in the library, and name
+  them `@Audio 1`, `@Audio 2` in the prompt in that order.
+- **To make the sound to a video** (a take, a clip in the library), add that
+  one stored video to `inputs` (mp4 or mov, 4 seconds to 6 minutes, 360p to
+  1080p). The sound runs the video's length and is priced on it, at six times
+  the rate of words alone. The model watches the video, so describe what is
+  heard, never the video: do not name it in the prompt. Voice clips can go
+  with it; pictures cannot.
+- `speechRate` and `loudness` (-50 to 100) and `pitch` (-12 to 12 semitones)
+  change how the voice is spoken; leave them out for the model's own. They
+  are a sound's alone: a picture or a clip refuses them.
+
+## A character's voice
+
+`generate (type: asset_voice_generate)` makes a short voice sample for a
+Character: one line, said by that character alone, from words only. rasu.ai
+writes the prompt from the character's likeness notes (how it speaks, its
+voice language), the delivery and the `line`, so do not write one yourself.
+Quote it with `preview (type: asset_voice_estimate)` and get a yes as
+[Generating costs money](../SKILL.md#generating-costs-money) says, then send
+the quote's `compileReceipt`.
+
+- `line` is spoken word for word and becomes the sample's caption. It may run
+  at most 30 seconds, the longest a voice clip can be sent back to a model.
+- `delivery` steers this line only (age and voice, pace, mood, accent). Leave
+  it out to use the character's own notes; to change the character, change
+  its likeness notes instead.
+- No picture or recording is sent. To speak in a voice you already have, use
+  `generate_raw (type: gen_audio_generate)` with that sound as a voice clip.
+- The finished sound is in the media library and on the character as a voice
+  sample; read it with `asset_read (type: asset_get)`.
+
+## A take's sound
+
+`generate (type: seq_shot_sound_generate)` makes the sound for one of a
+shot's finished video takes: every line in quotes in the shot's beats,
+spoken word for word, the beats without a line as sound effects, and the
+shot's own sound under them, timed to the take's clip. rasu.ai writes the
+prompt from the shot, so do not write one. Quote it with
+`preview (type: seq_shot_sound_estimate)`, get a yes as
+[Generating costs money](../SKILL.md#generating-costs-money) says, then send
+the quote's `compileReceipt`. It is priced on the clip's length.
+
+- Write what is said in a beat inside quotation marks, with who says it
+  named before the line: `Gandalf says: "Fly, you fools."`. A shot with no
+  line inside quotation marks is refused before anything is spent.
+- A speaker the shot names with a voice sample is sent that sample to speak
+  in; a character with none is voiced by the model, from the character's
+  notes on how it speaks. The estimate lists who has a voice sample.
+- The sound lands in the media library, on the shot. The take's picture
+  with that sound is then added to the shot as a new take, free, as long as
+  the picture (a shorter sound ends in silence); the take it came from is
+  unchanged. The finished job's `shotSound.madeTakeId` is the
+  new take; `shotSound.failure` says why none could be made, the sound kept.
