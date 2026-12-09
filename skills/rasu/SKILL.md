@@ -35,7 +35,8 @@ goes wrong.
    from a fresh read. Never guess one, never reuse one from ten minutes ago.
 3. **Never spend credits without a yes** (unless the person turned on
    Generate without asking). Where their app shows its own prompt, the paid
-   tool asks them itself; otherwise quote the cost and wait for their yes. See
+   tool asks them itself; otherwise the call answers with an approval link
+   to send them. See
    [Generating costs money](#generating-costs-money).
 4. **A refusal is an answer, not noise.** It says why. Fix that cause, then
    try once more. Never loop the same call.
@@ -168,13 +169,14 @@ Generation spends the team's credits. Before any call to `generate` or
    - **You work on your own** (an API key, or an app its person marked as an
      agent working on its own). No paid tool ever asks in a form. With a
      Credits per 24 hours budget, generate without quoting or waiting while
-     it fits, and pass on a refusal for the budget as it is worded. With no
-     budget, quote and wait as below, or generate unasked when Generate
-     without asking is on. Deletes and moves are refused: the person does
-     them in the studio.
-   - **Otherwise,** tell the person the cost and what they will get, in one
-     sentence, and wait for a yes. For several at once, quote the total and
-     list what each costs, then ask once.
+     it fits, and pass on a refusal for the budget as it is worded, with its
+     approval link. With no budget, you get links as below, or generate
+     unasked when Generate without asking is on. Deletes and moves always
+     answer with a link.
+   - **Otherwise,** a paid call, delete or move that needs their yes answers
+     with an approval link instead of running: send them the link, and once
+     they approve it on rasu.ai, make the same call again. It runs once, at
+     the price they saw.
 3. Generate with the estimate's `compileReceipt`, unchanged.
 4. Wait for the job and show the result. A call your client runs as a task is
    answered when the job ends, with nothing to wait on.
