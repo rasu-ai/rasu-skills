@@ -29,10 +29,6 @@ your job is to make the decision easy and never make it for them.
   notes: `generate (type: asset_voice_generate)`. It lands in the media
   library and on the character as a voice sample. See
   [A character's voice](#a-characters-voice).
-- The sound for one of a shot's finished video takes, its quoted lines
-  spoken by who says them over the shot's sound effects:
-  `generate (type: seq_shot_sound_generate)`. It lands as a new take of the
-  shot. See [A take's sound](#a-takes-sound).
 - A sound with no rasu.ai record behind it (a voice-over, a line of
   dialogue, a spoken scene with sound effects and music under it):
   `generate_raw (type: gen_audio_generate)`, then `media_show` with the
@@ -48,8 +44,7 @@ rest of the film. The raw tools are for what belongs to no record.
    `preview (type: asset_variant_estimate)` for an asset look,
    `preview (type: storyboard_estimate)` for a storyboard sheet,
    `preview (type: seq_shot_still_estimate)` for a blocking still,
-   `preview (type: asset_voice_estimate)` for a character's voice sample,
-   `preview (type: seq_shot_sound_estimate)` for a take's sound.
+   `preview (type: asset_voice_estimate)` for a character's voice sample.
 2. **Read `blocked` first.** If it is true, nothing would generate: `missing`
    lists each thing the shot still lacks and `refusal` says why when it is
    the model, the resolution or the shot's length. Fix those (or tell the
@@ -212,26 +207,3 @@ the quote's `compileReceipt`.
   `generate_raw (type: gen_audio_generate)` with that sound as a voice clip.
 - The finished sound is in the media library and on the character as a voice
   sample; read it with `asset_read (type: asset_get)`.
-
-## A take's sound
-
-`generate (type: seq_shot_sound_generate)` makes the sound for one of a
-shot's finished video takes: every line in quotes in the shot's beats,
-spoken word for word, the beats without a line as sound effects, and the
-shot's own sound under them, timed to the take's clip. rasu.ai writes the
-prompt from the shot, so do not write one. Quote it with
-`preview (type: seq_shot_sound_estimate)`, get a yes as
-[Generating costs money](../SKILL.md#generating-costs-money) says, then send
-the quote's `compileReceipt`. It is priced on the clip's length.
-
-- Write what is said in a beat inside quotation marks, with who says it
-  named before the line: `Gandalf says: "Fly, you fools."`. A shot with no
-  line inside quotation marks is refused before anything is spent.
-- A speaker the shot names with a voice sample is sent that sample to speak
-  in; a character with none is voiced by the model, from the character's
-  notes on how it speaks. The estimate lists who has a voice sample.
-- The sound lands in the media library, on the shot. The take's picture
-  with that sound is then added to the shot as a new take, free, as long as
-  the picture (a shorter sound ends in silence); the take it came from is
-  unchanged. The finished job's `shotSound.madeTakeId` is the
-  new take; `shotSound.failure` says why none could be made, the sound kept.
