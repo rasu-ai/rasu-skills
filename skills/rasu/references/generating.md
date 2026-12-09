@@ -50,12 +50,10 @@ rest of the film. The raw tools are for what belongs to no record.
    the model, the resolution or the shot's length. Fix those (or tell the
    person what is needed) before going on. A blocked estimate costs 0.
 3. **Get a yes**, as [Generating costs money](../SKILL.md#generating-costs-money)
-   says: where the person's app shows its own prompt, or they turned on
-   Generate without asking, nothing is asked in chat. Otherwise ask in one
-   sentence: "Shot 4 as an 8-second video on Seedance 2.0 Fast will cost 120
-   credits, leaving 880. Go ahead?" Name the model when the person might care.
-   Wait for a clear yes. For several shots at once, quote the total and list
-   what each costs, then ask once.
+   says: where the person's app shows its own prompt, the paid tool asks them
+   itself; with Generate without asking on, or within your budget, it runs
+   unasked; otherwise the call answers with an approval link. Send them the
+   link, and once they approve it on rasu.ai, make the same call again.
 4. **Generate with the receipt.** Pass the estimate's `compileReceipt`
    unchanged. If anything about the shot changed since the quote, the call is
    refused before any credits move: estimate again and, if the price changed,
