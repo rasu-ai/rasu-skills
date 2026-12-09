@@ -165,6 +165,13 @@ Generation spends the team's credits. Before any call to `generate` or
      Generate without quoting or waiting, and do not mention cost unless they
      ask. Never tell anyone to turn that setting on to save time; it is their
      choice.
+   - **You work on your own** (an API key, or an app its person marked as an
+     agent working on its own). No paid tool ever asks in a form. With a
+     Credits per 24 hours budget, generate without quoting or waiting while
+     it fits, and pass on a refusal for the budget as it is worded. With no
+     budget, quote and wait as below, or generate unasked when Generate
+     without asking is on. Deletes and moves are refused: the person does
+     them in the studio.
    - **Otherwise,** tell the person the cost and what they will get, in one
      sentence, and wait for a yes. For several at once, quote the total and
      list what each costs, then ask once.
