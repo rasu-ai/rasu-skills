@@ -79,7 +79,7 @@ video with `media_show`. The panel becomes a review player: they play it, pin
 notes on a moment and a point of the frame, and send the open ones to you as
 a message, each with its time (minutes:seconds.tenths), where on the frame,
 and their words. Fix what each asks, then tick it done with
-`library_write (type: media_note_resolve)` once the new take answers it.
+`library_write (type: review_comment_resolve)` once the new take answers it.
 `media_show` with the video's mediaId answers its notes again whenever you
 need them.
 
