@@ -1,9 +1,8 @@
 # Editing: assembling and finishing a cut
 
-This is how an experienced short-form editor builds and finishes a cut.
-Sections 1 to 12 are held to what rasu.ai's own cut can do today; section 13
-is the edit made on the person's own computer with your own tools. The
-numbers are where to start; the person's eye and ear overrule them.
+This is how an experienced short-form editor builds and finishes a cut,
+held to what rasu.ai's own cut can do today. The numbers are where to start;
+the person's eye and ear overrule them.
 
 ## 1. Say what the download holds before you promise a finish
 
@@ -114,14 +113,12 @@ any kind of edit, beside the kind and never in place of it:
 - `export-check`: The checks on a file before it is sent, and how it is sent.
 - `working-method`: The plan, the budget and the revision round.
 
-Then say where the edit is being made: in the cut on rasu.ai, or on the
-person's own computer with your own tools (section 13). A standard that ends
-"Own tools only." is craft the cut cannot build: text other than captions,
-motion graphics, a second aspect ratio, stills, a transcript, a measured
-loudness, a LUT or curves in the file. In the cut, tell the person it is a
-finish made outside the cut, and never fake it with what the cut has.
+Some craft the cut cannot build: text other than captions, motion graphics,
+a second aspect ratio, stills, a transcript, a measured loudness, a LUT or
+curves in the file. Tell the person it is not in the cut, and never fake it
+with what the cut has.
 
-In the cut, also say what that kind needs that the file cannot hold: pictures
+Also say what that kind needs that the file cannot hold: pictures
 over a speaker's voice need a second picture row or a split edit, and a
 montage needs its music row. Cut to the times the person gives you.
 
@@ -235,6 +232,11 @@ capitals are the only emphasis), motion, and a second language.
   `cut_manage (type: cut_marker_update)`, and show what changed with
   `sequence_read (type: seq_cut_version_diff_get)`.
 - **Say what you could not see or hear.**
+- **Send a lesson back.** When a note is a rule for every future edit of its
+  kind, ask the person once whether it may go to the rasu.ai team. On a yes,
+  send it with `bug_report`: begin "REI lesson", then the kind of edit, the
+  rule in one sentence, their words quoted, and what fixed it. Name no
+  client.
 
 ## 12. Download and check
 
@@ -247,37 +249,3 @@ finished job lists what the file left out as warnings: relay every one. Look
 at the file with `asset_read (type: media_look)`, hand it over with
 `asset_read (type: media_download)`, and ask the person to watch it with the
 sound on before anyone calls it finished.
-
-## 13. Editing on the person's own computer
-
-When you can run commands where the footage is, the edit can be made there
-with your own tools, and nothing has to be uploaded. rasu.ai gives you the
-craft; you do the reading, the measuring and the render.
-
-1. **Consult first.** Name the kind and ask the Editor, as in section 2. With
-   no sequence, leave the id out. Every standard applies, the ones that end
-   "Own tools only." included. Before each pass (colour, sound, titles, speed
-   ramps, generated shots, the export check) consult that pass by name as the
-   focus, and read `working-method` once before the first cut.
-2. **Log the footage once.** For each clip write down what is seen and what is
-   said, with times, the usable stretches and the retakes, from contact
-   sheets and a transcript. Cut every version from that log; open a clip
-   again only for an exact cut point.
-3. **Keep the cut as a short plan** that a script renders, so a note changes
-   one line. Never write over the footage, and install nothing and download
-   no model unless the person says to.
-4. **Measure, and say what with.** Where a standard says rasu.ai reads no
-   transcript, silence, beat or loudness, you read them yourself.
-5. **A version is a file.** Export each round under its own number, "edit v2"
-   after "edit v1", and never write over one the person has seen.
-6. **Check every export before it is sent:** no repeated frame where the
-   picture should move, no black frame outside a fade, the loudness on its
-   target, captions inside the safe area. Report a pass or a fail with the
-   number.
-7. **Answer every note where it was left,** after checking the fix at the
-   note's own moment.
-8. **Send a lesson back.** When a note is a rule for every future edit of its
-   kind, ask the person once whether it may go to the rasu.ai team. On a yes,
-   send it with `bug_report`: begin "REI lesson", then the kind of edit, the
-   rule in one sentence, their words quoted, and what fixed it. Name no
-   client.

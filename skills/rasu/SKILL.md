@@ -118,11 +118,13 @@ server describes, every time, without being asked. In short:
 2. Before any shot, consult on the project and write its look and physics
    once with `project_write (type: project_style_update)`: every shot shares
    them, so never write them per shot. Before the first shot of a sequence,
-   consult on the sequence itself.
+   record its cast and the bonds and stances its script shows with
+   `world_cast`, then consult on the sequence itself.
 3. Create each shot with `seq_shot_create`: number, intent and the characters
    in it.
-4. Consult on the shot once for each part you will write, then write it with
-   `seq_shot_update`, passing every consult's `evidenceId` in `evidenceIds`.
+4. Consult on the shot once, with no focus: that one reply proves every
+   update. Then write it with `seq_shot_update`, passing its `evidenceId` in
+   `evidenceIds`.
 5. Judge your own work against what the consults said. The server gives
    context and standards; it does not grade taste.
 6. A shot write's reply carries the shot's checks. Answer each finding, and
@@ -170,13 +172,18 @@ Generation spends the team's credits. Before any call to `generate` or
      agent working on its own). No paid tool ever asks in a form. With a
      Credits per 24 hours budget, generate without quoting or waiting while
      it fits, and pass on a refusal for the budget as it is worded, with its
-     approval link. With no budget, you get links as below, or generate
-     unasked when Generate without asking is on. Deletes and moves always
-     answer with a link.
-   - **Otherwise,** a paid call, delete or move that needs their yes answers
-     with an approval link instead of running: send them the link, and once
-     they approve it on rasu.ai, make the same call again. It runs once, at
-     the price they saw.
+     approval link if it has one. With no budget, do what the server says of
+     the last two cases below: send the approval link where it gives one,
+     else quote and wait; or generate unasked when Generate without asking
+     is on. Where the server gives links, deletes and moves always answer
+     with one.
+   - **Otherwise,** where the server gives approval links, a paid call,
+     delete or move that needs their yes answers with an approval link
+     instead of running: send them the link, and once they approve it on
+     rasu.ai, make the same call again. It runs once, at the price they saw.
+   - **No prompt and no link.** Where the server says to quote and wait,
+     quote the estimate's cost and wait for their yes, then generate with its
+     `compileReceipt`.
 3. Generate with the estimate's `compileReceipt`, unchanged.
 4. Wait for the job and show the result. A call your client runs as a task is
    answered when the job ends, with nothing to wait on.
@@ -198,18 +205,14 @@ the same way: `colour-pass`, `sound-pass`, `titles-pass`, `motion-pass`,
 `generated-shots`, `generated-cut`, `generated-voices`, `export-check` or
 `working-method`.
 
-Say where the edit is being made. **In the cut on rasu.ai:** a cut write's
-reply carries `checks`, the Editor's findings on what you just changed: fix
-each one or dismiss it with a reason, and list them all with
+A cut write's reply carries `checks`, the Editor's findings on what you just
+changed: fix each one or dismiss it with a reason, and list them all with
 `engine (type: engine_check)` with domain video and concept cut. Before you
 promise a finish, say what the download holds today: the storyline only, with
 each clip's own sound, a basic grade, captions and a clip's scale, position
 and shake, and no music row, transitions or loudness correction yet. You
 cannot hear a clip there, so ask the person for the times of words and beats,
-and to confirm anything that depends on sound. **On the person's own computer,
-with your own tools:** the footage stays on their drive, every standard
-applies, and you measure what rasu.ai cannot (speech, waveform, beats,
-loudness). A standard that ends "Own tools only." is for this case.
+and to confirm anything that depends on sound.
 
 [Editing](references/editing.md) is the baseline: work from it when rasu.ai
 gives no answer. Read it before the first cut in a session.
@@ -247,7 +250,7 @@ More cases, and how to explain each to the person, are in
 
 ## Deleting
 
-`delete` removes records permanently, with no undo, and ignores any change made
+`delete` removes records with no undo, and ignores any change made
 since you read the record. Only delete what the person asked you to delete, by
 name, after saying exactly what will go. Prefer archiving (most write tools
 offer it) when they only want something out of the way.
