@@ -71,6 +71,7 @@ name as the Editor's focus.
 - `montage-recap`: Activation, expo or launch: a fast 45-60 s music-led montage of people, product, signs.
 - `booth-recap`: One brand's stand at a conference: a fast 45-60 s montage ending on its logo.
 - `festival-recap`: Festival or big show night: a daily recap, a 2-3 min cut or an aftermovie in chapters.
+- `after-movie`: Festival or concert after movie for social, 30-90 s: a 3D opener, drops built on action and light.
 - `show-recap`: A ticketed stage show told as an arc: arrival, the wait, the reveal, the acts, the climax.
 
 **Talks and interviews**

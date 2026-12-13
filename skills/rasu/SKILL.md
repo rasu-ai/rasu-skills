@@ -12,8 +12,8 @@ description: >
   specialists, write, then check), making a character sheet that looks like
   a real person, assembling and finishing a cut the way a short-form editor
   would, keeping a project's script, getting a yes before spending credits
-  (from the app's own prompt where it shows one, else by quoting them in
-  chat), and recovering from refusals and missing tools instead of retrying
+  (from the app's own prompt where it shows one, else on an approval link or
+  by quoting them in chat), and recovering from refusals and missing tools instead of retrying
   blindly.
 ---
 
@@ -35,8 +35,8 @@ goes wrong.
    from a fresh read. Never guess one, never reuse one from ten minutes ago.
 3. **Never spend credits without a yes** (unless the person turned on
    Generate without asking). Where their app shows its own prompt, the paid
-   tool asks them itself; otherwise the call answers with an approval link
-   to send them. See
+   tool asks them itself; one they do not answer there, or any call
+   otherwise, answers with an approval link to send them. See
    [Generating costs money](#generating-costs-money).
 4. **A refusal is an answer, not noise.** It says why. Fix that cause, then
    try once more. Never loop the same call.
@@ -51,7 +51,8 @@ clip), make it in rasu.ai without a project:
 
 1. Say what you will make, on which model and how many, and get their yes as
    [Generating costs money](#generating-costs-money) says: where their app
-   shows its own prompt, the paid tool asks them itself.
+   shows its own prompt, the paid tool asks them itself, and one left
+   unanswered comes back as an approval link to send them.
 2. Make each one with `generate_raw (type: gen_image_generate)` or
    `generate_raw (type: gen_video_generate)`, once per variation. A
    voice-over, a spoken scene or a sound made to a clip is
@@ -81,7 +82,17 @@ a message, each with its time (minutes:seconds.tenths), where on the frame,
 and their words. Fix what each asks, then tick it done with
 `library_write (type: review_comment_resolve)` once the new take answers it.
 `media_show` with the video's mediaId answers its notes again whenever you
-need them.
+need them. A version of an edit also shows the edit's other versions, to
+switch between, and Approve. Every note, tick and approval there is the same
+record the studio's Review page shows, both ways.
+
+To have them pick shots on a contact sheet, call `media_show` with its
+`sequenceId` alone: Keep, Drop, Steady and a note on each shot, saved on the
+project's Storyboard page as they press, and Send picks. Before the shots,
+offer the edit's look the same way: `sequence_write (type:
+sequence_sheet_looks_set)` with two to four looks, each their own frame graded
+that way, and optionally paces; the panel shows Pick the look, and the pick is
+saved on Storyboard and read on the sequence.
 
 ## First call: find where you are
 
@@ -154,7 +165,8 @@ Generation spends the team's credits. Before any call to `generate` or
 `generate_raw`:
 
 1. Estimate it. For a shot, `preview (type: seq_shot_estimate)`; for an asset
-   look, `preview (type: asset_variant_estimate)`; for a storyboard sheet,
+   look, `preview (type: asset_variant_estimate)`; for a raw picture, clip or
+   sound, `preview (type: gen_raw_estimate)`; for a storyboard sheet,
    `preview (type: storyboard_estimate)`; for a shot's blocking still,
    `preview (type: seq_shot_still_estimate)`. Estimate whichever way the yes
    comes: the estimate gives the receipt, says whether anything would
@@ -163,7 +175,10 @@ Generation spends the team's credits. Before any call to `generate` or
    holds, and this is the one place the skill says what each one means:
    - **Their app shows its own prompt.** Each paid tool asks them to confirm
      its cost itself, so call it without quoting the cost or waiting for a
-     yes in chat first.
+     yes in chat first. Where the server gives approval links, one they do
+     not answer within a minute, or that their app cannot show, answers with
+     a link instead, as below, and for a while after that their calls answer
+     with a link at once.
    - **They turned on Generate without asking** (Settings, Model defaults).
      Generate without quoting or waiting, and do not mention cost unless they
      ask. Never tell anyone to turn that setting on to save time; it is their

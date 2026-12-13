@@ -52,7 +52,8 @@ rest of the film. The raw tools are for what belongs to no record.
 3. **Get a yes**, as [Generating costs money](../SKILL.md#generating-costs-money)
    says: where the person's app shows its own prompt, the paid tool asks them
    itself; with Generate without asking on, or within your budget, it runs
-   unasked; otherwise the call answers with an approval link. Send them the
+   unasked; otherwise, or when nobody answers that prompt, the call answers
+   with an approval link. Send them the
    link, and once they approve it on rasu.ai, make the same call again.
 4. **Generate with the receipt.** Pass the estimate's `compileReceipt`
    unchanged. If anything about the shot changed since the quote, the call is
