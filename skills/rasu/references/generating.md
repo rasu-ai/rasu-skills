@@ -50,11 +50,10 @@ rest of the film. The raw tools are for what belongs to no record.
    the model, the resolution or the shot's length. Fix those (or tell the
    person what is needed) before going on. A blocked estimate costs 0.
 3. **Get a yes**, as [Generating costs money](../SKILL.md#generating-costs-money)
-   says: where the person's app shows its own prompt, the paid tool asks them
-   itself; with Generate without asking on, or within your budget, it runs
-   unasked; otherwise, or when nobody answers that prompt, the call answers
-   with an approval link. Send them the
-   link, and once they approve it on rasu.ai, make the same call again.
+   says: with Generate without asking on, or within your budget, it runs at
+   once; otherwise the call runs nothing and answers its price and a
+   `confirmation`. Ask the person when you should, then make the same call
+   again with that `confirmation`: it runs once, at that price.
 4. **Generate with the receipt.** Pass the estimate's `compileReceipt`
    unchanged. If anything about the shot changed since the quote, the call is
    refused before any credits move: estimate again and, if the price changed,
@@ -79,8 +78,8 @@ rest of the film. The raw tools are for what belongs to no record.
   second charge, but a different request does charge again.
 - A failed job refunds its credits. Retrying it with
   `generate (type: gen_job_retry)` pays again, so ask before retrying, as
-  [Generating costs money](../SKILL.md#generating-costs-money) says: where
-  the person's app shows its own prompt, the retry asks them itself.
+  [Generating costs money](../SKILL.md#generating-costs-money) says: the
+  retry first answers its price and a confirmation.
 - `engine (type: engine_verify)` asks the specialists to verify a finished
   take against its shot. Use it before calling a take good.
 
@@ -105,8 +104,8 @@ replay. Read progress with `generation_read (type: face_change_get)` and cancel
 with `generation_manage (type: face_change_cancel)`. Show the
 selected sheet, preparatory still, dependent video, actual reference roles,
 settings and both prices, then ask for consent to the cost as
-[Generating costs money](../SKILL.md#generating-costs-money) says: where the
-person's app shows its own prompt, the paid call asks them itself. Never send the old clip as the
+[Generating costs money](../SKILL.md#generating-costs-money) says: the paid
+call first answers its price and a confirmation. Never send the old clip as the
 final video's picture or edit input. For a shot, request a fresh blocking-still
 candidate even when an older still exists, and wait for the person's approval;
 never approve it yourself. Quote again when the approved plan moves; accept a current moved-stage quote with

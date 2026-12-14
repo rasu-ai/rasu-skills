@@ -11,10 +11,10 @@ description: >
   video, finding the right project first, the shot method (consult the
   specialists, write, then check), making a character sheet that looks like
   a real person, assembling and finishing a cut the way a short-form editor
-  would, keeping a project's script, getting a yes before spending credits
-  (from the app's own prompt where it shows one, else on an approval link or
-  by quoting them in chat), and recovering from refusals and missing tools instead of retrying
-  blindly.
+  would, keeping a project's script, confirming a paid call's price before
+  spending credits (a paid call first answers its price and a confirmation,
+  and runs when called again with it), and recovering from refusals and
+  missing tools instead of retrying blindly.
 ---
 
 # Working in rasu.ai
@@ -34,9 +34,9 @@ goes wrong.
 2. **Read before you write.** Every write takes the record's current `rev`
    from a fresh read. Never guess one, never reuse one from ten minutes ago.
 3. **Never spend credits without a yes** (unless the person turned on
-   Generate without asking). Where their app shows its own prompt, the paid
-   tool asks them itself; one they do not answer there, or any call
-   otherwise, answers with an approval link to send them. See
+   Generate without asking, or set this app a budget). A paid call first
+   answers its price and a confirmation, running nothing; ask them when you
+   should, then call again with it. See
    [Generating costs money](#generating-costs-money).
 4. **A refusal is an answer, not noise.** It says why. Fix that cause, then
    try once more. Never loop the same call.
@@ -50,9 +50,9 @@ picture, a photo restyled, four variations, a thumbnail, an ad still, a short
 clip), make it in rasu.ai without a project:
 
 1. Say what you will make, on which model and how many, and get their yes as
-   [Generating costs money](#generating-costs-money) says: where their app
-   shows its own prompt, the paid tool asks them itself, and one left
-   unanswered comes back as an approval link to send them.
+   [Generating costs money](#generating-costs-money) says: a paid call first
+   answers its price and a confirmation, and runs when you call again with
+   it.
 2. Make each one with `generate_raw (type: gen_image_generate)` or
    `generate_raw (type: gen_video_generate)`, once per variation. A
    voice-over, a spoken scene or a sound made to a clip is
@@ -173,32 +173,23 @@ Generation spends the team's credits. Before any call to `generate` or
    generate at all, and warns of what is missing.
 2. Get the person's yes. The server tells you when you connect which of these
    holds, and this is the one place the skill says what each one means:
-   - **Their app shows its own prompt.** Each paid tool asks them to confirm
-     its cost itself, so call it without quoting the cost or waiting for a
-     yes in chat first. Where the server gives approval links, one they do
-     not answer within a minute, or that their app cannot show, answers with
-     a link instead, as below, and for a while after that their calls answer
-     with a link at once.
+   - **By default,** a paid call, delete or move runs nothing at first. It
+     answers what it makes, deletes or moves, its price, and a
+     `confirmation` on its last line. Tell the person the price and ask
+     them when you should, then make the same call again with that
+     `confirmation`: it runs once, at that price, and your yes counts as
+     theirs. A confirmation lasts 24 hours and works once. If the price or
+     plan moved, or the arguments differ, the call answers a fresh
+     confirmation instead: use that one. Nobody ever approves a link.
    - **They turned on Generate without asking** (Settings, Model defaults).
      Generate without quoting or waiting, and do not mention cost unless they
      ask. Never tell anyone to turn that setting on to save time; it is their
-     choice.
-   - **You work on your own** (an API key, or an app its person marked as an
-     agent working on its own). No paid tool ever asks in a form. With a
-     Credits per 24 hours budget, generate without quoting or waiting while
-     it fits, and pass on a refusal for the budget as it is worded, with its
-     approval link if it has one. With no budget, do what the server says of
-     the last two cases below: send the approval link where it gives one,
-     else quote and wait; or generate unasked when Generate without asking
-     is on. Where the server gives links, deletes and moves always answer
-     with one.
-   - **Otherwise,** where the server gives approval links, a paid call,
-     delete or move that needs their yes answers with an approval link
-     instead of running: send them the link, and once they approve it on
-     rasu.ai, make the same call again. It runs once, at the price they saw.
-   - **No prompt and no link.** Where the server says to quote and wait,
-     quote the estimate's cost and wait for their yes, then generate with its
-     `compileReceipt`.
+     choice. Raising a recipe run's ceiling, deletes and moves still answer
+     a confirmation first.
+   - **Their person set this app a budget** (Credits per 24 hours, in
+     Settings, Developer). A paid call that fits it runs at once; one past it
+     is refused with a sentence naming the budget: pass that on as it is
+     worded. Deletes and moves still answer a confirmation first.
 3. Generate with the estimate's `compileReceipt`, unchanged.
 4. Wait for the job and show the result. A call your client runs as a task is
    answered when the job ends, with nothing to wait on.
@@ -216,7 +207,8 @@ as the focus: one of the kinds in [Editing](references/editing.md), such as
 `talking-head`, `booth-recap`, `talk-clips` or `beat-montage`. Add the
 sequence's id when the edit is a cut on rasu.ai. It answers with the current
 guidance for that kind alone. Before a pass over the edit, consult the pass
-the same way: `colour-pass`, `sound-pass`, `titles-pass`, `motion-pass`,
+the same way: `selects-pass`, `colour-pass`, `sound-pass`, `titles-pass`,
+`motion-pass`,
 `generated-shots`, `generated-cut`, `generated-voices`, `export-check` or
 `working-method`.
 
