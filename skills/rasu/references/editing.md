@@ -65,6 +65,7 @@ name as the Editor's focus.
 - `story-promo`: 60 s brand or founder story: live or generated shots, voice-over, music cut to picture.
 - `ugc-promo`: Phone UGC for a local brand, 20-60 s: a title band, offer bells, a comment or follow ending.
 - `kinetic-story`: Voice-led story over sync and picture, word-by-word kinetic text: a call, trip or lesson.
+- `pov-vlog`: One outing filmed first person (a meal, a venue, a trip), 60 s to 2.5 min, in the order it happened.
 - `motion-graphics`: Animated editorial explainer built from photos, cut-outs, serif titles and drawn lines.
 
 **An event**
@@ -88,7 +89,7 @@ name as the Editor's focus.
 - `beat-montage`: Music-led montage with no speech: day in the life, city postcard, dialogue into montage.
 - `night-montage`: Night or city montage to a song with a drop, every clip graded to one amber-teal night.
 - `concert-montage`: Wordless concert montage on a song, music-video moments flicked in after the drop.
-- `pov-reel`: Vertical phone reel: a short spoken setup, then a beat-cut payoff.
+- `pov-reel`: Vertical phone reel of 30 s or less: a short spoken setup, then a beat-cut payoff. Not a walk-through.
 - `sports-ramp`: Athlete or training montage on the beat with speed ramps and static punch-ins.
 - `party-edit`: Birthday or party reel to a song: mostly slow motion, the peak moment on the hardest hit.
 - `trend-reel`: A song line said to camera, the song takes over on the next line, then a beat-cut montage.
