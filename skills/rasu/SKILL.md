@@ -201,7 +201,7 @@ The full flow, including a blocked estimate, polling and takes, is in
 
 When the person wants a video assembled, tightened, captioned, graded or
 delivered, name the kind of edit first, and ask when it is unclear. Then
-consult the Editor (REI, Rasu Editing Intelligence) before you edit:
+consult the Editor (rei, rasu.ai's editing decision model) before you edit:
 `engine (type: engine_consult)` with domain video, concept cut and that kind
 as the focus: one of the kinds in [Editing](references/editing.md), such as
 `talking-head`, `booth-recap`, `talk-clips` or `beat-montage`. Add the

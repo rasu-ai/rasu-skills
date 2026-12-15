@@ -58,10 +58,12 @@ name as the Editor's focus.
 - `captions-only`: Captions, and a bed if asked, on a finished cut: no re-cut, rescale or regrade.
 - `vlog-band`: Landscape phone vlog sent as a 9:16 reel: a 16:9 band, POV title above, small subs.
 - `explainer-reedit`: A finished presenter-led explainer short re-edited on top of its export: hook, graphics, sound.
+- `brand-explainer`: A brand's presenter, panel or office walk-through, 35-90 s: eased zooms, graphics, sound on graphics.
 
 **A story told or sold**
 
 - `story-promo`: 60 s brand or founder story: live or generated shots, voice-over, music cut to picture.
+- `ugc-promo`: Phone UGC for a local brand, 20-60 s: a title band, offer bells, a comment or follow ending.
 - `kinetic-story`: Voice-led story over sync and picture, word-by-word kinetic text: a call, trip or lesson.
 - `motion-graphics`: Animated editorial explainer built from photos, cut-outs, serif titles and drawn lines.
 
@@ -242,7 +244,7 @@ capitals are the only emphasis), motion, and a second language.
 - **Say what you could not see or hear.**
 - **Send a lesson back.** When a note is a rule for every future edit of its
   kind, ask the person once whether it may go to the rasu.ai team. On a yes,
-  send it with `bug_report`: begin "REI lesson", then the kind of edit, the
+  send it with `bug_report`: begin "rei lesson", then the kind of edit, the
   rule in one sentence, their words quoted, and what fixed it. Name no
   client.
 
