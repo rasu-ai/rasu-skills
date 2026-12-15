@@ -184,8 +184,7 @@ Generation spends the team's credits. Before any call to `generate` or
    - **They turned on Generate without asking** (Settings, Model defaults).
      Generate without quoting or waiting, and do not mention cost unless they
      ask. Never tell anyone to turn that setting on to save time; it is their
-     choice. Raising a recipe run's ceiling, deletes and moves still answer
-     a confirmation first.
+     choice. Deletes and moves still answer a confirmation first.
    - **Their person set this app a budget** (Credits per 24 hours, in
      Settings, Developer). A paid call that fits it runs at once; one past it
      is refused with a sentence naming the budget: pass that on as it is

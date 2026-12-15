@@ -14,11 +14,7 @@ front full-body picture drawn and quoted beside it. rasu.ai holds most of that
 for you. A Character's look that lists the person's photos, or whose Character
 has a kit, runs on Sunburst at 2K when you name no model and no resolution, and
 its estimate warns when the kit has no master portrait. The master portrait is
-the one part you make (step 3), unless the person runs the Character sheet
-recipe: it draws the portrait, saves it on the kit, lists the photo and draws
-the sheet in one run with one price. Read it with
-`recipes_read (type: recipe_get)`, id `character-sheet`, and offer it first to
-someone starting from a single photo.
+the one part you make (step 3).
 
 ## 1. Choose the pictures first
 
@@ -51,8 +47,7 @@ What goes in decides likeness more than any prompt.
   height in words ("about average height") rather than a guessed number.
   Ask for weight and build in their own words too ("80 kg, lean and strong"),
   and keep those words in the same editable Build row; leave unknown facts
-  unfilled. The character-sheet recipe asks height and one combined
-  weight-and-build answer beside the photo.
+  unfilled.
 - **Ask for one full-body photo, for how their clothes sit.** Ask for one photo
   of them standing straight, head to toe, taken from a few steps back with the
   camera at about chest height, and not on the ultra-wide lens. Add it as a

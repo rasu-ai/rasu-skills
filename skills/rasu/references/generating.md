@@ -109,8 +109,7 @@ call first answers its price and a confirmation. Never send the old clip as the
 final video's picture or edit input. For a shot, request a fresh blocking-still
 candidate even when an older still exists, and wait for the person's approval;
 never approve it yourself. Quote again when the approved plan moves; accept a current moved-stage quote with
-`generate (type: face_change_consent_set)` only after renewed consent. For recipes,
-read the recipe's own instructions and disclosures before starting.
+`generate (type: face_change_consent_set)` only after renewed consent.
 
 After a face-change take lands, inspect the clip itself to find the frame where
 the face is largest. Use the original-download/client inspection path available
