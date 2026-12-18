@@ -1,0 +1,16 @@
+{
+  "description": "Sends an agent asked to edit video to rasu.ai's editor (rei) before it reads any footage. Adds one line to editing messages and nothing to any other.",
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/rei-first.sh\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}

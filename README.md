@@ -23,7 +23,7 @@ codex mcp add rasu --url https://api.rasu.ai/mcp
 codex mcp login rasu
 ```
 
-The sign-in command waits until you approve in the browser, so leave it running.
+The sign-in command waits up to 5 minutes for you to approve in the browser, so leave it running; if it stops first, run it again.
 
 In any other agent, add a remote MCP server named `rasu` with the URL `https://api.rasu.ai/mcp` (Streamable HTTP). No API key is needed: the first time your agent calls rasu.ai, approve the sign-in in the browser window that opens. On a server with no browser, connect with an API key instead. Verify your email in a browser first, then make the key in Settings under Developer, API keys, and add it as the card showing it says. A key reaches one team, so if you are in several teams, make one key and one server entry for each.
 
@@ -46,7 +46,18 @@ The extension carries the skill and a short note Gemini reads at the start of ev
 
 ### Codex plugin
 
-This repository is also a Codex plugin (`.codex-plugin/plugin.json`), listed under Creativity, carrying the same skill.
+This repository is also a Codex plugin (`.codex-plugin/plugin.json`), listed under Creativity, carrying the same skill. Run in your terminal:
+
+```bash
+codex plugin marketplace add rasu-ai/rasu-skills
+codex plugin add rasu@rasu-ai
+```
+
+Then open `/hooks` in Codex once and trust the rasu.ai hook (see [The editing hook](#the-editing-hook)).
+
+### The editing hook
+
+The Claude Code and Codex plugins carry one hook (`hooks/hooks.json`). When you ask your agent to edit video, it adds one line sending the agent to rasu.ai's editor before it reads any of your footage. Every other message gets nothing. It is a short shell script that reads only your message, calls nothing and sends nothing. Codex runs a plugin's hook only once you trust it in `/hooks`.
 
 ### Codex and other agents via skills.sh
 
