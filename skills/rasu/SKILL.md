@@ -7,8 +7,9 @@ description: >
   anything in their rasu.ai projects, sequences, shots, characters, Worlds,
   cuts or scripts. Use it to make, plan, direct, storyboard, write, generate,
   show, review, edit, caption or fix any of it, and for any edit of a video,
-  the person's phone, camera or glasses clips included: the edit is made in
-  rasu.ai, and its Editor, rei, is consulted first. Covers one-off pictures
+  the person's phone, camera or glasses clips included: its Editor, rei, is
+  consulted first, for an edit in rasu.ai or of the person's own footage
+  where it sits. Covers one-off pictures
   and clips shown in rasu.ai's panel in the chat, review notes pinned on a
   video, finding the right project first, the shot method, making a character
   sheet that looks like a real person, editing the way a short-form editor
@@ -88,8 +89,8 @@ record the studio's Review page shows, both ways.
 
 To have them pick shots on a contact sheet, call `media_show` with its
 `sequenceId` alone: Keep, Drop, Steady and a note on each shot, saved on the
-project's Storyboard page as they press, and Send picks. Do it once the first
-version is on Review, for the next one. Where the look is unsettled, offer
+project's Storyboard page as they press, and Send picks. Do it only when they
+ask for a storyboard or to pick shots, never unasked. Where the look is unsettled, offer
 looks the same way: `sequence_write (type:
 sequence_sheet_looks_set)` with two to four looks, each their own frame graded
 that way, and optionally paces; the panel shows Pick the look, and the pick is
@@ -214,6 +215,19 @@ the same way: `footage-prep`, `speech-pass`, `selects-pass`,
 `titles-pass`, `generated-shots`, `generated-prompts`, `generated-cut`,
 `generated-voices`, `export-check`, `notes-round` or `working-method`.
 
+Its first reply says where the edit can be made: in the cut on rasu.ai, or
+from the person's own footage where it sits, which is never uploaded. For an
+edit of their own footage rei is the method for the whole job, not a place to
+start from. Read each reply in full, then consult every focus it lists in
+`consultNext`, in its order, each pass before you make it, and again at every
+new version, at every round of notes and whenever the conversation has been
+shortened. Its standards bind: leave one out only on the person's own words,
+and say so with the version. The reply's `editorKit` names rasu.ai's editor
+kit, the programs those standards are carried out and checked with
+(`studio_read (type: editor_kit_get)`): offer it before the first cut and
+install it on the person's yes. Every version goes on the project's Review
+page.
+
 A cut write's reply carries `checks`, the Editor's findings on what you just
 changed: fix each one or dismiss it with a reason, and list them all with
 `engine (type: engine_check)` with domain video and concept cut. Before you
@@ -223,8 +237,10 @@ and shake, and no music row, transitions or loudness correction yet. You
 cannot hear a clip there, so ask the person for the times of words and beats,
 and to confirm anything that depends on sound.
 
-[Editing](references/editing.md) is the baseline: work from it when rasu.ai
-gives no answer. Read it before the first cut in a session.
+[Editing](references/editing.md) covers the cut on rasu.ai: read it before
+the first cut there, and work from it when rasu.ai gives no answer. For an
+edit of the person's own footage, rei's standards are the method and ask for
+more than that file does.
 
 ## Scripts
 

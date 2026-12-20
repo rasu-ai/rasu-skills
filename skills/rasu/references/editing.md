@@ -2,7 +2,8 @@
 
 This is how an experienced short-form editor builds and finishes a cut,
 held to what rasu.ai's own cut can do today. The numbers are where to start;
-the person's eye and ear overrule them.
+the person's eye and ear overrule them. An edit of the person's own footage
+follows rei's standards instead, consulted pass by pass (see the skill).
 
 ## 1. Say what the download holds before you promise a finish
 
