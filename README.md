@@ -57,7 +57,7 @@ Then open `/hooks` in Codex once and trust the rasu.ai hook (see [The editing ho
 
 ### The editing hook
 
-The Claude Code and Codex plugins carry one hook (`hooks/hooks.json`). When you ask your agent to edit video, it adds one line sending the agent to rasu.ai's editor before it reads any of your footage. Every other message gets nothing. It is a short shell script that reads only your message, calls nothing and sends nothing. Codex runs a plugin's hook only once you trust it in `/hooks`.
+The Claude Code and Codex plugins carry one hook (`hooks/hooks.json`). When you ask your agent to edit video, it adds one line sending the agent to rasu.ai's editor before it reads any of your footage. It decides from the words of your message alone: the line is added when one sentence has an edit word (edit, cut, re-cut, trim, grade, recap, highlights and the like) and a footage word (video, clips, footage, vlog, b-roll and the like) with at most three words between them, a word being whatever stands between spaces. A listed word counts only standing alone, so a name such as `video.tsx` or `./clips` is not a footage word (full stops after one, as in `edit my clips...`, are just punctuation), and a word touching a character outside ASCII does not count either. Every other message gets nothing. It is a short shell script that reads only your message, calls nothing and sends nothing. Codex runs a plugin's hook only once you trust it in `/hooks`.
 
 ### Codex and other agents via skills.sh
 
