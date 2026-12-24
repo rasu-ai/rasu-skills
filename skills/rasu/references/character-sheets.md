@@ -61,7 +61,7 @@ What goes in decides likeness more than any prompt.
   attach each picture to the Character with
   `asset_sheet (type: asset_media_link)`, role `reference`. Attaching is not
   sending: list each picture on the look that uses it, with its role, through
-  `asset_look (type: asset_variant_update)` (`inputs` and `roles`: identity for
+  `asset_variant (type: asset_variant_update)` (`inputs` and `roles`: identity for
   the person's photos, wardrobe for an outfit photo, prop for an item picture).
   The master portrait is not listed here: it goes on the kit (step 3), and
   every look then sends it first. Then estimate the look: its estimate says
