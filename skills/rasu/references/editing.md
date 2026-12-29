@@ -5,41 +5,9 @@ held to what rasu.ai's own cut can do today. The numbers are where to start;
 the person's eye and ear overrule them. An edit of the person's own footage
 follows rei's standards instead, consulted pass by pass (see the skill).
 
-## 1. Say what the download holds before you promise a finish
+## 1. What you cannot perceive
 
-The download is one .mp4 of the storyline. Tell the person so, in plain words.
-
-**In the file today:**
-
-- The storyline's clips in order, as trimmed, sped up, slowed or reversed, at
-  up to 1080p and 30 frames a second. A gap, or a shot with no take, is black
-  and silent.
-- Each storyline clip's own sound at its level, with its fades, under its
-  role's and the master's fader and mute.
-- Each sound effect on a sound row, a sound from rasu.ai's free sound library
-  included, at its level and fades under the sound effects fader and the
-  master's, silent when its row is hidden, muted or not the soloed one.
-- A basic grade on each clip: exposure, contrast, saturation, a warm or cool
-  tint and a vignette (lift, gamma and gain fold into brightness and
-  contrast). The sequence grade's exposure and contrast sit under every clip.
-- Captions, drawn into the picture. Where the server's encoder cannot draw
-  text they are a subtitle track a player switches on, and the job says so.
-
-**Not in the file yet:**
-
-- Any other row: a picture above the storyline, a music row, sound detached
-  from its picture, an adjustment clip.
-- Transitions: every one is a straight cut.
-- A LUT, curves, and a saved Look applied to a clip, which counts as a LUT.
-- Crop, rotation, opacity, masks and keys. A storyline clip's scale and
-  position (keyed or not, so a punch-in, a slow push or an eased pan) and its
-  camera shake are in the file.
-- A hold (the viewer freezes the frame, the file plays on), split edits, pan,
-  frame blending, and a clip's equaliser, compressor, limiter, de-esser,
-  reverb or duck.
-- Loudness: the cut stores a target and a peak ceiling; nothing applies either.
-
-**What you cannot perceive.** rasu.ai has no transcript, no silence or beat
+rasu.ai has no transcript, no silence or beat
 detection and no loudness reading. `asset_read (type: media_look)` shows a clip
 as six frames marked with their times, and nothing of its sound. So you cannot
 hear. Where a word starts, which take is cleanest, where the beat falls: ask
@@ -154,7 +122,7 @@ montage needs its music row. Cut to the times the person gives you.
    whole frames: one frame is about 0.04 s at 24 or 25 frames a second.
 4. Set sound, then colour, then captions last: closing a gap on the storyline
    moves no caption, so an early caption ends up over the wrong words.
-5. Save a version, then download and check (section 12).
+5. Save a version.
 
 ## 4. Structure
 
@@ -233,7 +201,7 @@ capitals are the only emphasis), motion, and a second language.
 
 - **One look across the whole cut:** the same values on every storyline clip,
   or the sequence grade for exposure and contrast. A saved Look applied to a
-  clip is not in the file (section 1).
+  clip is not in the file.
 - **For social, bright and natural:** a little saturation, about 12 percent
   (`basicSaturation` 1.12), and no skin smoothing.
 - **Fix a colour cast before styling.** Only a warm or cool tint reaches the
@@ -269,15 +237,3 @@ capitals are the only emphasis), motion, and a second language.
   after they have answered about that lesson, and send their words as `said`.
 - **Follow the team's own rules.** A cut's consult may answer `teamRules`, the
   lessons this team approved: each is a standard, over one it differs from.
-
-## 12. Download and check
-
-`cut_finish (type: cut_download)` is free and changes nothing;
-`cut_finish (type: film_download)` is the same for a whole film, every
-sequence with a clip on its storyline in story order. Read its job
-with `generation_read (type: gen_job_get)` and `waitMs` until it is done.
-A call your client runs as a task is answered when the job ends, with nothing to wait on. The
-finished job lists what the file left out as warnings: relay every one. Look
-at the file with `asset_read (type: media_look)`, hand it over with
-`asset_read (type: media_download)`, and ask the person to watch it with the
-sound on before anyone calls it finished.

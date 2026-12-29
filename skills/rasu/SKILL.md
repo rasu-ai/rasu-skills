@@ -230,10 +230,7 @@ page.
 
 A cut write's reply carries `checks`, the Editor's findings on what you just
 changed: fix each one or dismiss it with a reason, and list them all with
-`engine (type: engine_check)` with domain video and concept cut. Before you
-promise a finish, say what the download holds today: the storyline only, with
-each clip's own sound, a basic grade, captions and a clip's scale, position
-and shake, and no music row, transitions or loudness correction yet. You
+`engine (type: engine_check)` with domain video and concept cut. You
 cannot hear a clip there, so ask the person for the times of words and beats,
 and to confirm anything that depends on sound.
 
