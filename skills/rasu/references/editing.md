@@ -99,12 +99,8 @@ any kind of edit, beside the kind and never in place of it:
 
 Some craft the cut cannot build: text other than captions, motion graphics,
 a second aspect ratio, stills, a transcript, a measured loudness, a LUT or
-curves in the file. Tell the person it is not in the cut, and never fake it
-with what the cut has.
-
-Also say what that kind needs that the file cannot hold: pictures
-over a speaker's voice need a second picture row or a split edit, and a
-montage needs its music row. Cut to the times the person gives you.
+curves. Tell the person it is not in the cut, and never fake it with what the
+cut has. Cut to the times the person gives you.
 
 ## 3. Build it in this order
 
@@ -118,7 +114,7 @@ montage needs its music row. Cut to the times the person gives you.
    slot.
 3. Trim and order with `cut_edit (type: cut_clip_update)`, blade with
    `cut_edit (type: cut_clip_split)`, and take a stretch out and close the gap
-   with `cut_edit (type: cut_range_edit)`. Times are seconds. The file is cut on
+   with `cut_edit (type: cut_range_edit)`. Times are seconds. The export is cut on
    whole frames: one frame is about 0.04 s at 24 or 25 frames a second.
 4. Set sound, then colour, then captions last: closing a gap on the storyline
    moves no caption, so an early caption ends up over the wrong words.
@@ -193,19 +189,19 @@ capitals are the only emphasis), motion, and a second language.
   rasu.ai's free sound library: search it with `asset_read (type: sfx_list)`,
   place a sound with `cut_edit (type: cut_sfx_place)`, or hand its file to an
   edit on their computer with `asset_read (type: sfx_file_get)`.
-- **You cannot** measure LU, LUFS or true peak, normalise the file, duck music
-  under speech or put a music row in the file. Tell the person all three
+- **You cannot** measure LU, LUFS or true peak, normalise the sound or duck
+  music under speech. Tell the person all three
   targets have to be measured and met outside rasu.ai for now.
 
 ## 10. Colour
 
 - **One look across the whole cut:** the same values on every storyline clip,
-  or the sequence grade for exposure and contrast. A saved Look applied to a
-  clip is not in the file.
+  or the sequence grade for exposure and contrast. No grade or saved Look is
+  in the export; its window names them as left out.
 - **For social, bright and natural:** a little saturation, about 12 percent
   (`basicSaturation` 1.12), and no skin smoothing.
-- **Fix a colour cast before styling.** Only a warm or cool tint reaches the
-  file; a green or magenta cast cannot be fixed here, so say so.
+- **Fix a colour cast before styling.** Only a warm or cool tint can be set;
+  a green or magenta cast cannot be fixed here, so say so.
 - You see six frames of a clip: ask the person to judge the colour.
 
 ## 11. Versions and notes
@@ -219,7 +215,8 @@ capitals are the only emphasis), motion, and a second language.
   possible and why. Tick a note left as a marker with
   `cut_manage (type: cut_marker_update)`, and show what changed with
   `sequence_read (type: seq_cut_version_diff_get)`.
-- **Propose a fix for a guest's note on a cut link; never apply it.** Send
+- **Propose a fix for a guest's note left on a cut's share link, which is no
+  longer available; never apply it.** Send
   the notes it answers and its moves, trims or other takes of the same shot
   with `cut_manage (type: cut_fix_propose)`. A team member says yes in the
   studio. Read where it stands with

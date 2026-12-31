@@ -76,7 +76,7 @@ A film, an episode or anything in a project follows the shot method below.
 
 ## Review notes
 
-To have the person review a video (a take, a downloaded cut), show that one
+To have the person review a video (a take, an uploaded export), show that one
 video with `media_show`. The panel becomes a review player: they play it, pin
 notes on a moment and a point of the frame, and send the open ones to you as
 a message, each with its time (minutes:seconds.tenths), where on the frame,
